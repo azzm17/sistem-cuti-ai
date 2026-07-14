@@ -1,0 +1,10 @@
+# Mengabaikan folder cache Python
+__pycache__/
+*.pyc
+
+# Mengabaikan file database lokal
+*.db
+perusahaan.db
+
+# Mengabaikan file konfigurasi rahasia
+.env

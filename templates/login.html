@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Smart Leave AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-linear-to-tr from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md p-8 rounded-3xl border border-white/20 shadow-2xl animate-fade-in">
+        <div class="text-center mb-8">
+            <div class="w-14 h-14 bg-linear-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center text-white font-bold text-xl mx-auto shadow-lg shadow-blue-500/30 mb-4">
+                <i class="fa-solid fa-brain-circuit text-2xl"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Smart Leave AI</h2>
+            <p class="text-xs text-slate-500 mt-1.5 font-medium">Sistem Pengajuan Cuti Berbasis Otomasi HR Copilot</p>
+        </div>
+
+        <div class="mb-6 p-3 bg-blue-50/70 border border-blue-100 rounded-2xl flex gap-3 items-center">
+            <i class="fa-solid fa-circle-info text-blue-600 text-sm pl-1"></i>
+            <p class="text-[11px] text-blue-800 leading-normal font-medium">
+                Gunakan username <span class="font-bold">hrd</span> untuk masuk sebagai Admin, atau ketik nama Anda untuk masuk sebagai Karyawan.
+            </p>
+        </div>
+{% if error %}
+<div class="mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-bold flex items-center gap-2">
+    <i class="fa-solid fa-triangle-exclamation"></i> {{ error }}
+</div>
+{% endif %}
+        <form action="/login" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Username / Nama Lengkap</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                        <i class="fa-regular fa-user text-sm"></i>
+                    </span>
+                    <input type="text" name="username" placeholder="Masukkan Username" required 
+                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-blue-500 rounded-2xl text-sm font-medium focus:outline-hidden focus:ring-4 focus:ring-blue-500/10 transition-all">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Password Keamanan</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </span>
+                    <input type="password" name="password" value="" required
+                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 focus:border-blue-500 rounded-2xl text-sm font-medium focus:outline-hidden focus:ring-4 focus:ring-blue-500/10 transition-all">
+                </div>
+            </div>
+
+            <button type="submit" 
+                class="w-full bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3.5 rounded-2xl text-sm shadow-lg shadow-blue-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2">
+                Masuk ke Sistem <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
